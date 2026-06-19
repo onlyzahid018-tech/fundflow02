@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-slate-455: #94a3b8;
+  --color-slate-450: #8da1b9;
+  --color-slate-350: #93aacc;
+  --color-slate-250: #ccd5e0;
+  --color-slate-150: #e2eaf4;
+  --color-zinc-550: #71717a;
+  --color-cyan-455: #22d3ee;
+  --color-cyan-450: #06b6d4;
+  --color-emerald-455: #34d399;
+  --color-emerald-450: #10b981;
+  --color-rose-455: #f43f5e;
+  --color-rose-450: #f43f5e;
+  --color-rose-550: #e11d48;
+  --color-neutral-450: #737373;
+  --color-neutral-550: #525252;
+}
+
+/* Premium Light Theme Cascade Overrides */
+.light-theme {
+  --bg-primary: #f8fafc;
+  --bg-card: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-tertiary: #64748b;
+  --border-color: #e2e8f0;
+}
+
+/* Main Background and Containers */
+.light-theme,
+.light-theme div[id="smartphone_emulation_frame"],
+.light-theme div[id="fullscreen_viewport_frame"],
+.light-theme .bg-\[\#020617\],
+.light-theme .bg-slate-950,
+.light-theme .bg-neutral-950,
+.light-theme .bg-black {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Cards, list items and panels */
+.light-theme .bg-white\/5,
+.light-theme .bg-black\/40,
+.light-theme .bg-black\/60,
+.light-theme .bg-white\/2,
+.light-theme .bg-white\/10,
+.light-theme .bg-slate-900,
+.light-theme .bg-slate-900\/30,
+.light-theme .bg-slate-900\/40,
+.light-theme .bg-neutral-900,
+.light-theme .bg-neutral-900\/40,
+.light-theme .bg-zinc-900\/40,
+.light-theme .bg-[#021f24],
+.light-theme .bg-[#0a0f24],
+.light-theme .bg-neutral-900\/20,
+.light-theme .bg-slate-900\/20,
+.light-theme .bg-neutral-950 {
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* Primary and High-Contrast Typography */
+.light-theme .text-white,
+.light-theme .text-slate-100,
+.light-theme .text-slate-150,
+.light-theme .text-slate-200,
+.light-theme .text-slate-250,
+.light-theme .text-zinc-100,
+.light-theme .text-neutral-100,
+.light-theme h1, .light-theme h2, .light-theme h3, .light-theme h4, .light-theme strong {
+  color: var(--text-primary) !important;
+}
+
+/* Soft Subtext and Supporting Typography */
+.light-theme .text-slate-350,
+.light-theme .text-slate-400,
+.light-theme .text-slate-450,
+.light-theme .text-zinc-300,
+.light-theme .text-zinc-400,
+.light-theme .text-zinc-500,
+.light-theme .text-zinc-550,
+.light-theme .text-neutral-400 {
+  color: var(--text-secondary) !important;
+}
+
+/* Inputs, Inputs borders, generic borders */
+.light-theme input, 
+.light-theme select, 
+.light-theme textarea {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+.light-theme .border-white\/10,
+.light-theme .border-white\/5,
+.light-theme .border-zinc-800,
+.light-theme .border-neutral-800,
+.light-theme .border-slate-800,
+.light-theme .border-purple-950\/40 {
+  border-color: var(--border-color) !important;
+}
+
+/* Premium Contrast Adjustments for Highlights to guarantee perfect legibility */
+.light-theme .text-cyan-400,
+.light-theme .text-cyan-500,
+.light-theme .text-emerald-400,
+.light-theme .text-emerald-500,
+.light-theme .text-amber-400,
+.light-theme .text-amber-500,
+.light-theme .text-purple-400,
+.light-theme .text-purple-500,
+.light-theme .text-yellow-400,
+.light-theme .text-rose-450,
+.light-theme .text-rose-400,
+.light-theme .text-rose-500,
+.light-theme .text-red-500 {
+  filter: brightness(0.85);
+}
+
+.light-theme .text-zinc-700 {
+  color: var(--text-tertiary) !important;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100% || -100%);
+  }
+  100% {
+    transform: translateX(100% || 100%);
+  }
+}
+
+/* Custom scrollbars for a premium fintech feel */
+.scrollbar-thin::-webkit-scrollbar {
+  height: 4px;
+  width: 4px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+

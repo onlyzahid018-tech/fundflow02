@@ -1,0 +1,38 @@
+{
+  "project_info": {
+    "project_number": "742473392807",
+    "project_id": "fundflow-3dea6",
+    "storage_bucket": "fundflow-3dea6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:742473392807:android:057e3629973ce7e94e3182",
+        "android_client_info": {
+          "package_name": "com.fundflowofficial.fundflow"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "742473392807-dummyclientforandroidsha.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.fundflowofficial.fundflow",
+            "certificate_hash": "9235529e663afe8ae4636e8921649e0d8afda2d6"
+          }
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBwYHMq8GquvfE5Zd3X7Ln2JfL1eDiWmPo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

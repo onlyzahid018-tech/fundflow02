@@ -1,0 +1,6 @@
+{
+  "name": "FundFlow",
+  "description": "FundFlow: A premium cashback rewards app with premium features!",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

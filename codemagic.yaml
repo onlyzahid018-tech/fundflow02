@@ -1,0 +1,91 @@
+# Codemagic CI/CD configuration for FundFlow
+# Reference documentation: https://docs.codemagic.io/yaml-basic-configuration/yaml-getting-started/
+
+workflows:
+  web-workflow:
+    name: FundFlow Web Production Build
+    max_build_duration: 30
+    instance_type: linux  # Cost-effective, high-performance Linux build container
+    
+    environment:
+      node: latest               # Automatically detects and uses the latest stable version of Node.js
+      vars:
+        NODE_ENV: "production"
+    
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: '*'
+          include: true
+
+    scripts:
+      - name: Install dependencies
+        script: |
+          npm ci
+      - name: Audit & Lint source code
+        script: |
+          npm run lint
+      - name: Build web application assets
+        script: |
+          npm run build
+          
+    artifacts:
+      - dist/**/*               # Export the entire production build folder as a ZIP file
+
+  android-workflow:
+    name: FundFlow Android App Build
+    max_build_duration: 60
+    instance_type: linux  # Standard Android build environment
+    
+    environment:
+      node: latest
+      java: 17                  # Recommended Java SDK version for compileSdk 34 and AGP 8.x+
+      groups:
+        - keystore_credentials   # Keystore group representing release signing configs on Codemagic Console
+      vars:
+        PACKAGE_NAME: "com.fundflowofficial.fundflow"
+        
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: '*'
+          include: true
+
+    scripts:
+      - name: Install Node dependencies
+        script: |
+          npm ci
+      - name: Compile modern react assets
+        script: |
+          npm run build
+      - name: Sync web assets to Android package
+        script: |
+          # Sync output compiled assets to Android assets folder so webview reads updated app
+          mkdir -p app/src/main/assets
+          cp -r dist/* app/src/main/assets/
+      - name: Initialize Android local properties
+        script: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+      - name: Assemble Android application package (APK/AAB)
+        script: |
+          # Uses gradle wrapper if present, otherwise falls back to system gradle CLI
+          if [ -f "gradlew" ]; then
+            chmod +x gradlew
+            ./gradlew assembleDebug --no-daemon
+          else
+            gradle assembleDebug --no-daemon
+          fi
+          
+    artifacts:
+      - app/build/outputs/apk/**/*.apk
+      - app/build/outputs/bundle/**/*.aab
+
+    publishing:
+      email:
+        recipients:
+          - schooldisciplineofficer@gmail.com # Receive premium real-time build reports
+        notify:
+          success: true
+          failure: true

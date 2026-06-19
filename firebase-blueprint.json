@@ -1,0 +1,194 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account schema including balances, referrals and KYC statistics.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique Firebase Authentication User UID" },
+        "name": { "type": "string", "description": "Full display name of user" },
+        "username": { "type": "string", "description": "Unique alpha-numeric handle" },
+        "email": { "type": "string", "description": "Email address" },
+        "phone": { "type": "string", "description": "Verified telephone number" },
+        "walletBalance": { "type": "number", "description": "Current active balance in INR" },
+        "totalEarnings": { "type": "number", "description": "Lifetime cashback & commission earnings" },
+        "referralCode": { "type": "string", "description": "User referral promotion code" },
+        "referredBy": { "type": "string", "description": "UID of referring user or empty" },
+        "profileImage": { "type": "string", "description": "URL link to user profile photo" },
+        "kycStatus": { "type": "string", "enum": ["unverified", "pending", "verified"], "description": "KYC approval process" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "isBanned": { "type": "boolean" }
+      },
+      "required": ["uid", "name", "username", "email", "phone", "walletBalance", "totalEarnings", "referralCode", "kycStatus", "joinedAt"]
+    },
+    "Product": {
+      "title": "Marketplace Product",
+      "description": "Crowdfunded active seller lists and physical items user posted.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique product identification ID" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "sellerId": { "type": "string", "description": "Owner UID of the store seller" },
+        "sellerName": { "type": "string" },
+        "sellerPhone": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "isModerated": { "type": "boolean" }
+      },
+      "required": ["id", "title", "description", "price", "category", "imageUrl", "sellerId", "sellerName", "createdAt"]
+    },
+    "Transaction": {
+      "title": "Wallet Ledger Transaction",
+      "description": "Historical deposits, withdrawals, and merchant funding actions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string", "description": "The associated user's UID" },
+        "type": { "type": "string", "enum": ["deposit", "withdrawal", "funding_out", "commission_in", "referral_bonus", "daily_bonus", "product_sale", "product_purchase"] },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "completed"] },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "description": { "type": "string" },
+        "upiId": { "type": "string" }
+      },
+      "required": ["id", "userId", "type", "amount", "status", "timestamp", "description"]
+    },
+    "ChatThread": {
+      "title": "Chat Negotiation Thread",
+      "description": "Virtual P2P conversation history index between buyer and sellers.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Thread identifier userId-sellerId" },
+        "participantIds": { "type": "array" },
+        "productId": { "type": "string" },
+        "productTitle": { "type": "string" },
+        "lastMessageText": { "type": "string" },
+        "lastMessageTime": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "participantIds", "lastMessageText", "lastMessageTime"]
+    },
+    "ChatMessage": {
+      "title": "Single Text or Attachment Message",
+      "description": "Subcollection transaction under a single Thread.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "chatId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "seen": { "type": "boolean" },
+        "imageUrl": { "type": "string" }
+      },
+      "required": ["id", "chatId", "senderId", "text", "timestamp", "seen"]
+    },
+    "AppNotification": {
+      "title": "Push System Notification",
+      "description": "Realtime feedback triggered upon deposits, rewards, and product buyouts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string", "enum": ["reward", "deposit", "withdrawal", "message", "offer", "system"] },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "read": { "type": "boolean" }
+      },
+      "required": ["id", "userId", "title", "body", "type", "timestamp", "read"]
+    },
+    "WithdrawalRequest": {
+      "title": "Withdrawal Cashout Action Item",
+      "description": "High-priority cashout record evaluated on risks and processed by admin console.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "amount": { "type": "number" },
+        "upiId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "riskScore": { "type": "number" }
+      },
+      "required": ["id", "userId", "username", "amount", "upiId", "status", "timestamp", "riskScore"]
+    },
+    "SupportTicket": {
+      "title": "User Support Ticket",
+      "description": "Feedback, bugs, reward issues & user queries submitted to admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "category": { "type": "string", "enum": ["deposit", "kyc", "reward", "bug", "other"] },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "replies": { "type": "array" }
+      },
+      "required": ["id", "userId", "username", "category", "subject", "message", "status", "timestamp", "replies"]
+    },
+    "ActiveFunding": {
+      "title": "Active P2P Crowd Funding",
+      "description": "Active backer yield positions that tick down commissions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "planId": { "type": "string" },
+        "amount": { "type": "number" },
+        "commission": { "type": "number" },
+        "sellerName": { "type": "string" },
+        "productName": { "type": "string" },
+        "secondsRemaining": { "type": "number" },
+        "totalSeconds": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "completed": { "type": "boolean" }
+      },
+      "required": ["id", "userId", "planId", "amount", "commission", "sellerName", "productName", "secondsRemaining", "totalSeconds", "createdAt", "completed"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "User" },
+      "description": "Store individual accounts and balances."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "Product" },
+      "description": "Peer products offered in marketplace."
+    },
+    "/transactions/{transactionId}": {
+      "schema": { "$ref": "Transaction" },
+      "description": "Permanent history ledger of transactions and ledger deposits."
+    },
+    "/chats/{threadId}": {
+      "schema": { "$ref": "ChatThread" },
+      "description": "Index metadata for messaging conversations."
+    },
+    "/chats/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "ChatMessage" },
+      "description": "Single real-time atomic conversational chats."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "AppNotification" },
+      "description": "Real-time logs for receipts, updates and triggers."
+    },
+    "/withdrawals/{withdrawalId}": {
+      "schema": { "$ref": "WithdrawalRequest" },
+      "description": "Withdrawal records for administrative security approvals."
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "SupportTicket" },
+      "description": "Customer queries and dispute tickets."
+    },
+    "/activeFundings/{fundingId}": {
+      "schema": { "$ref": "ActiveFunding" },
+      "description": "Active backer yield records."
+    }
+  }
+}
